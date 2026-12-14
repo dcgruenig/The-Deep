@@ -1,6 +1,6 @@
 // The Deep: offline support. The game page is fetched from the network when online (so updates arrive) and from the cache when not;
 // everything else (three.js, icons, music) is cached the first time it is used and served from the cache after that.
-const CACHE = 'the-deep-d39978cde3';
+const CACHE = 'the-deep-6ff4c34648';
 const CORE = ['./', 'index.html', 'three.min.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png', 'favicon-32.png', 'favicon-64.png'];
 const AUDIO = ["audio/abyss.mp3","audio/bells.mp3","audio/drift.mp3","audio/garden.mp3","audio/rising.mp3","audio/sonar.mp3","audio/tide.mp3"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).then(() => self.skipWaiting()).then(() => Promise.all(AUDIO.map(u => c.add(u).catch(() => {})))))); });   // the page and scripts first, then the music (best effort)
